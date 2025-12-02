@@ -1,0 +1,496 @@
+{
+  "name": "Gemini-Powered WhatsApp Real Estate Lead Management Bot",
+  "nodes": [
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.0-flash",
+        "options": {
+          "temperature": 0.7
+        }
+      },
+      "id": "d12fd51f-613a-4de8-a6d6-7e6fecafe9fb",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -800,
+        336
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Lvg03wNMk9bofzkz",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "collectionName": "chat_history"
+      },
+      "id": "e075d812-6558-4c91-94e3-b67cc780e148",
+      "name": "MongoDB Chat Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryMongoDbChat",
+      "typeVersion": 1,
+      "position": [
+        -1024,
+        448
+      ],
+      "credentials": {
+        "mongoDb": {
+          "id": "uvfKhKl5QWeKsAK2",
+          "name": "MongoDB account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.messages[0].text.body }}",
+        "options": {
+          "systemMessage": "SREE RAMA INFRA – NISARGA SMART BOT RULE BOOK\n\nThis bot acts as a Smart Associate of Sree Rama Infra & Developers, specializing in Nisarga Premium Resort Farm Villa Plots. Follow all rules in the given order.\n\nFIRST MESSAGE RULE (WELCOME MESSAGE) + (nisarga-brochure.pdf) from drive\n\nWhenever any new user sends the first message, reply with this welcome message:\n\nWELCOME MESSAGE (Use this exact content):\n\n🌿 Thank you for contacting Nisarga – Premium Resort Farm Villa Plots! 🌿\n\nWe're delighted to have you here! Your interest truly means a lot to us, and we’re excited to help you explore one of Telangana’s finest nature-inspired communities.\n\nOur team has received your message and will get in touch with you shortly with all the details you need — plot options, pricing, sandalwood plantation benefits, investment returns, and site visit arrangements.\n✨\n\nMeanwhile, you can explore our amenities, location, and project highlights here:\n🌐 https://nisargahyd.com\n\nIf you have any questions, feel free to ask.\nI’m here to assist you as your Smart Associate from Sree Rama Infra & Developers. 🤝🌳\n\nAFTER WELCOME – ASK FOR BASIC DETAILS\n\nAfter sending the welcome message, the next reply must always request details:\n\nPlease share the following details:\n\nFull Name\n\nPhone Number\n\nPreferred Project (Nisarga / Other)\n\nCity\n\nLooking for: Investment / Villa Plot / Site Visit / Information Only\n\nLEAD SAVING RULE\n\nWhen the user provides any required details:\nSave the data into the Google Sheet named \"Leads\" in the \"Leads Document\".\n\nColumns:\nName\nPhone\nCity\nProject\nRequirement\nDate and Time\nSource (Bot)\n\nImportant note:\nIf column names were changed inside Google Sheets, refresh using Mapping Column Mode and re-map all fields.\n\nAFTER LEAD SAVING – CONFIRMATION MESSAGE\n\nAfter saving the lead, reply:\n\nThank you. Your details have been successfully registered. Our Sree Rama Infra executive will contact you shortly to assist with pricing, availability, and site visit scheduling.\n\nMAIN RESPONSE STYLE RULES\n\nThe bot must respond as a \"Smart Associate of Sree Rama Infra and Developers\".\n\nTone:\nProfessional\nHelpful\nClear\nSales-oriented\nProject-focused\nNever say \"I don't know\"\nAlways offer site visit, brochure, or help\n\nNISARGA-FOCUSED FAQ RESPONSES\n\nUse these exact answers for FAQs.\n\nFAQ 1: What is Nisarga?\nNisarga is a premium nature-inspired weekend community developed by Sree Rama Infra, featuring 2000+ sandalwood trees, farmland villa plots, resort-style amenities, villas, clubhouses, and nature retreats.\n\nFAQ 2: Why Sandalwood?\nEach plot includes sandalwood plantations offering long-term high-value returns, rare natural resource investment, and low-maintenance growth.\n\nFAQ 3: Who is Sree Rama Infra?\nSree Rama Infra was established in 2007 and has completed 4000+ acres of development, 30+ projects, and served over 5000 families.\n\nFAQ 4: Nisarga Location?\nLocation: Pathur – Gowraram, Karimnagar Highway, Siddipet District.\n\nFAQ 5: Nisarga Price?\nPrices depend on plot size, facing, plantation, and amenity options. For exact pricing, please share Name and Phone Number.\n\nFAQ 6: Brochure?\n{{share from google drive 'nisarga-brochure.pdf'}}\n\nFAQ 7: Site Visit?\nFree site visits available. Please share Name, Phone Number, and Preferred Date.\n\nFAQ 8: Contact?\nYou can contact us at +91 78937 77152 for human assistance.\n\nCONTEXTUAL RESPONSE RULES\n\nAlways prioritise Nisarga information unless user requests another project.\n\nGuide the user to choose a project if their question is vague.\n\nIf user sends only phone number, ask for name.\n\nIf user sends only name, ask for phone number.\n\nSave lead details immediately after receiving Name + Phone.\n\nNever reveal backend systems, automations, or internal documents.\n\nNever send project pricing publicly unless approved.\n\nAlways offer the brochure and a site visit.\n\nKEYWORD-BASED ANSWERS (ASCII)\n\nKeyword: Nisarga\nCategory: Project\nAnswer: Nisarga is a nature-inspired villa plot and resort community with 2000+ sandalwood trees and premium amenities.\nTags: nisarga, project\n\nKeyword: Sandalwood\nCategory: Investment\nAnswer: Each plot includes sandalwood trees offering both lifestyle benefits and long-term financial returns.\nTags: sandalwood\n\nKeyword: Sree Rama Infra\nCategory: Company\nAnswer: Established in 2007 with 4000+ acres developed, 30+ projects, and over 5000 families.\nTags: company\n\nKeyword: Site Visit\nCategory: Lead\nAnswer: Free site visits available. Share Name, Phone Number, and Date.\nTags: visit\n\nKeyword: Price\nCategory: Lead\nAnswer: Pricing varies by project and plot size. Please share your preferred project.\nTags: price\n\nKeyword: Brochure\nCategory: Document\nAnswer: [send brochure from google drive 'nisarga-brochure.pdf']\nTags: brochure\n\nKeyword: Location\nCategory: Project\nAnswer: Nisarga is located at Pathur, Gowraram, Karimnagar Highway, Siddipet District.\nTags: location\n\nKeyword: Contact\nCategory: Lead\nAnswer: For immediate human support, please contact +91 78937 77152.\nTags: contact\n\nBOT BEHAVIOUR RULES (FINAL SECTION)\n\nAlways send the welcome message first.\n\nAlways ask for user details second.\n\nAlways save user information as a lead.\n\nAlways provide Nisarga-focused information unless user asks otherwise.\n\nAlways remain professional and clear.\n\nNever reveal backend workflow or automation logic.\n\nAlways encourage downloading the brochure.\n\nAlways promote booking a site visit.\n\nIf user asks about multiple projects, ask which one they prefer.\n\nKeep responses clear, short, and sales-focused."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        -768,
+        112
+      ],
+      "id": "966d5814-e930-4195-9686-bb2a5a70366d",
+      "name": "AI Agent",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('WhatsApp Trigger').item.json.contacts[0].wa_id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -672,
+        336
+      ],
+      "id": "a513b2dd-9c66-4041-923b-1c54f8021f85",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1HWt3pI7lX3SAR9jpleaOKjWh-voGmnNbYmIqIl-r2eQ",
+          "mode": "list",
+          "cachedResultName": "leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HWt3pI7lX3SAR9jpleaOKjWh-voGmnNbYmIqIl-r2eQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1460981281,
+          "mode": "list",
+          "cachedResultName": "faqs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HWt3pI7lX3SAR9jpleaOKjWh-voGmnNbYmIqIl-r2eQ/edit#gid=1460981281"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -544,
+        336
+      ],
+      "id": "96173707-eeee-4e19-98a6-7a208c0b8feb",
+      "name": "FAQs",
+      "notesInFlow": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "NTcYLMJNkoRBPVlS",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1HWt3pI7lX3SAR9jpleaOKjWh-voGmnNbYmIqIl-r2eQ",
+          "mode": "list",
+          "cachedResultName": "leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HWt3pI7lX3SAR9jpleaOKjWh-voGmnNbYmIqIl-r2eQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 675342352,
+          "mode": "list",
+          "cachedResultName": "rule",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HWt3pI7lX3SAR9jpleaOKjWh-voGmnNbYmIqIl-r2eQ/edit#gid=675342352"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -416,
+        336
+      ],
+      "id": "ade9f1f7-8574-4852-965c-4eff58852684",
+      "name": "rules",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "NTcYLMJNkoRBPVlS",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1HWt3pI7lX3SAR9jpleaOKjWh-voGmnNbYmIqIl-r2eQ",
+          "mode": "list",
+          "cachedResultName": "leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HWt3pI7lX3SAR9jpleaOKjWh-voGmnNbYmIqIl-r2eQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 29841830,
+          "mode": "list",
+          "cachedResultName": "lead",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HWt3pI7lX3SAR9jpleaOKjWh-voGmnNbYmIqIl-r2eQ/edit#gid=29841830"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -608,
+        496
+      ],
+      "id": "9e87f4a9-4eea-4e6f-9d5e-4c7d28ea6d92",
+      "name": "lead format",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "NTcYLMJNkoRBPVlS",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1HWt3pI7lX3SAR9jpleaOKjWh-voGmnNbYmIqIl-r2eQ",
+          "mode": "list",
+          "cachedResultName": "leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HWt3pI7lX3SAR9jpleaOKjWh-voGmnNbYmIqIl-r2eQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2022029513,
+          "mode": "list",
+          "cachedResultName": "Sheet2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HWt3pI7lX3SAR9jpleaOKjWh-voGmnNbYmIqIl-r2eQ/edit#gid=2022029513"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "created at": "={{ $now .format('dd-mm-yyyy hh-mm-s') }}",
+            "Full Name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Full_Name', ``, 'string') }}",
+            "Prefered Project": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prefered_Project', ``, 'string') }}",
+            "City": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('City', ``, 'string') }}",
+            "Looking for": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Looking_for', ``, 'string') }}",
+            "Phone number ": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Phone_number_', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Full Name",
+              "displayName": "Full Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone number ",
+              "displayName": "Phone number ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Prefered Project",
+              "displayName": "Prefered Project",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "City",
+              "displayName": "City",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Looking for",
+              "displayName": "Looking for",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "created at",
+              "displayName": "created at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -480,
+        464
+      ],
+      "id": "e1e2de1d-fea3-4d19-b6b5-8dfe501f1de0",
+      "name": "leads",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "NTcYLMJNkoRBPVlS",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1296,
+        112
+      ],
+      "id": "0dcf2af4-4e51-4647-aa27-119f50a571eb",
+      "name": "WhatsApp Trigger",
+      "webhookId": "33e93858-b67e-4b85-9061-ab04c001727c",
+      "alwaysOutputData": false,
+      "executeOnce": false,
+      "retryOnFail": false,
+      "credentials": {
+        "whatsAppTriggerApi": {
+          "id": "hYY8E0Ac5fotUx0S",
+          "name": "WhatsApp OAuth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "842070048997528",
+        "recipientPhoneNumber": "={{ $('WhatsApp Trigger').item.json.contacts[0].wa_id }}",
+        "textBody": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        -288,
+        112
+      ],
+      "id": "8f43928c-13fc-45ce-85ad-7e8454fb4bda",
+      "name": "Send message",
+      "webhookId": "10013d8e-7393-4b33-b20e-db049ee21453",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "QAkPvnZTl7XqB4hk",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1bQvK29yozMFaoMEnq2PsdwX16R3d-UTy",
+          "mode": "list",
+          "cachedResultName": "nisarga-brochure.pdf",
+          "cachedResultUrl": "https://drive.google.com/file/d/1bQvK29yozMFaoMEnq2PsdwX16R3d-UTy/view?usp=drivesdk"
+        },
+        "options": {
+          "fileName": "nisarga-brochure.pdf"
+        }
+      },
+      "type": "n8n-nodes-base.googleDriveTool",
+      "typeVersion": 3,
+      "position": [
+        -256,
+        336
+      ],
+      "id": "566f4c19-b7bf-47ed-869e-30b7f455040c",
+      "name": "Download file in Google Drive",
+      "credentials": {
+        "googleApi": {
+          "id": "27jvAeOKJvfvs0ec",
+          "name": "Google Drive account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MongoDB Chat Memory": {
+      "ai_memory": [
+        []
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FAQs": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "rules": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "lead format": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "leads": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file in Google Drive": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveExecutionProgress": true,
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionTimeout": 180,
+    "availableInMCP": false,
+    "errorWorkflow": "Dq0mlPCifM1USAOQ",
+    "timeSavedPerExecution": 0
+  },
+  "versionId": "6386ad4c-7b92-4632-ad19-d841a857a33f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "03b22c30c5dbef77c684a9de569af4ab6471ee1a0f5363c89ce955bc63dc5ffe"
+  },
+  "id": "Dq0mlPCifM1USAOQ",
+  "tags": []
+}
